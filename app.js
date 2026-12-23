@@ -1,0 +1,51 @@
+(function(){
+'use strict';
+var q=function(s,k){return (k||document).querySelector(s)},qa=function(s,k){return [].slice.call((k||document).querySelectorAll(s))};
+// menu na telefonie
+var b=q('.burger'),m=q('#menu'),z=q('.zaslona'),y0=0;
+function menu(t){b.setAttribute('aria-expanded',t);m.classList.toggle('jest',t);z.classList.toggle('jest',t);if(t)y0=scrollY}
+var otw=function(){return m.classList.contains('jest')};
+b.onclick=function(){menu(!otw())};
+z.addEventListener('click',function(){menu(false)});
+document.addEventListener('click',function(e){if(otw()&&!e.target.closest('header'))menu(false)});
+m.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&otw()){menu(false);b.focus()}});
+addEventListener('scroll',function(){if(otw()&&Math.abs(scrollY-y0)>40)menu(false)},{passive:true});
+// zaznaczenie bieżącej sekcji
+var io=new IntersectionObserver(function(w){w.forEach(function(e){var a=q('.menu a[href="#'+e.target.id+'"]');if(a)a.classList.toggle('tu',e.isIntersecting)})},{rootMargin:'-45% 0px -50% 0px'});
+qa('section[id]').forEach(function(s){io.observe(s)});
+// galeria: palec, mysz, strzałki
+var t=q('.tasma'),st=qa('.strz button'),px=null,sx=0,ruch=false;
+function krok(k){t.scrollBy({left:k*(t.children[1].offsetLeft-t.children[0].offsetLeft),behavior:'smooth'})}
+st[0].onclick=function(){krok(-1)};st[1].onclick=function(){krok(1)};
+t.addEventListener('pointerdown',function(e){ruch=false;if(e.pointerType==='mouse'&&e.button===0){px=e.clientX;sx=t.scrollLeft}});
+addEventListener('pointermove',function(e){if(px===null)return;var d=e.clientX-px;if(Math.abs(d)>6){ruch=true;t.classList.add('ciagnie')}if(ruch)t.scrollLeft=sx-d});
+addEventListener('pointerup',function(){px=null;t.classList.remove('ciagnie')});
+t.addEventListener('dragstart',function(e){e.preventDefault()});
+t.addEventListener('keydown',function(e){if(e.target!==t)return;if(e.key==='ArrowRight'){e.preventDefault();krok(1)}if(e.key==='ArrowLeft'){e.preventDefault();krok(-1)}});
+// powiększanie zdjęć
+var l=q('.lupa'),li=q('img',l),lc=q('figcaption',l),F=qa('.foto'),n=0,tx=null;
+function pokaz(i){n=(i+F.length)%F.length;var a=F[n],o=q('img',a);li.width=a.dataset.w;li.height=a.dataset.h;li.src=a.getAttribute('href');li.alt=lc.textContent=o.alt}
+F.forEach(function(a,i){a.addEventListener('click',function(e){e.preventDefault();if(ruch){ruch=false;return}pokaz(i);l.showModal()})});
+q('.p',l).onclick=function(){pokaz(n-1)};q('.n',l).onclick=function(){pokaz(n+1)};q('.x',l).onclick=function(){l.close()};
+l.addEventListener('click',function(e){if(e.target===l||e.target.tagName==='FIGURE')l.close()});
+l.addEventListener('keydown',function(e){if(e.key==='ArrowRight')pokaz(n+1);if(e.key==='ArrowLeft')pokaz(n-1)});
+l.addEventListener('touchstart',function(e){tx=e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+l.addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>45)pokaz(n+(d<0?1:-1));tx=null});
+// polityka
+var p=q('.poli');qa('[data-poli]').forEach(function(x){x.onclick=function(){p.showModal()}});
+q('.btn',p).onclick=function(){p.close()};p.addEventListener('click',function(e){if(e.target===p)p.close()});
+// cookies i mapa
+var c=q('#cookies'),mp=q('#mapa'),zg=null;try{zg=localStorage.getItem('fz-zgoda')}catch(e){}
+var pusta=mp.innerHTML;
+function mapa(){if(mp.classList.contains('jest'))return;mp.classList.add('jest');mp.innerHTML='<iframe title="Mapa: Kraków i okolice" loading="lazy" src="https://www.google.com/maps?q=Krak%C3%B3w&z=9&hl=pl&output=embed"></iframe>'}
+function zgoda(v){zg=v;try{localStorage.setItem('fz-zgoda',v)}catch(e){}c.hidden=true;if(v==='tak')mapa();else{mp.classList.remove('jest');mp.innerHTML=pusta}}
+c.addEventListener('click',function(e){if(e.target.dataset.z)zgoda(e.target.dataset.z)});
+q('#ust').onclick=function(){c.hidden=false};
+mp.addEventListener('click',function(e){if(e.target.closest('button'))zgoda('tak')});
+if(zg==='tak')mapa();
+// formularz pokazowy
+var f=q('form'),w=q('.wynik');
+f.addEventListener('submit',function(e){e.preventDefault();var zle=qa('[required]',f).filter(function(x){return !x.value.trim()});w.hidden=false;
+if(zle.length){w.textContent='Podaj imię i numer telefonu.';zle[0].focus()}else w.textContent='To podgląd strony, więc wiadomość nie została wysłana. Najszybciej: 501 803 568.'});
+})();
