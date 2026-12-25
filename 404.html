@@ -7,11 +7,13 @@
 <title>Nie znaleziono strony | Fabryka Zieleni</title>
 <meta name="description" content="Tej strony nie ma. Przejdź na stronę główną Fabryki Zieleni albo zadzwoń: 501 803 568.">
 
-<meta property="og:type" content="website"><meta property="og:locale" content="pl_PL"><meta property="og:site_name" content="Fabryka Zieleni"><meta property="og:title" content="Nie znaleziono strony | Fabryka Zieleni"><meta property="og:description" content="Tej strony nie ma. Przejdź na stronę główną Fabryki Zieleni albo zadzwoń: 501 803 568."><meta property="og:url" content="https://karczowanieterenu.pl/404/"><meta property="og:image" content="https://karczowanieterenu.pl/img/mulczer-hero-1440.webp">
+<meta property="og:type" content="website"><meta property="og:locale" content="pl_PL"><meta property="og:site_name" content="Fabryka Zieleni"><meta property="og:title" content="Nie znaleziono strony | Fabryka Zieleni"><meta property="og:description" content="Tej strony nie ma. Przejdź na stronę główną Fabryki Zieleni albo zadzwoń: 501 803 568."><meta property="og:url" content="https://karczowanieterenu.pl/404/"><meta property="og:image" content="https://karczowanieterenu.pl/img/og-404.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E3B28">
 <link rel="icon" href="/fabrykazieleni-koncepcja/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/fabrykazieleni-koncepcja/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="/fabrykazieleni-koncepcja/favicon-96.png" sizes="96x96" type="image/png">
-<link rel="apple-touch-icon" href="/fabrykazieleni-koncepcja/favicon-144.png">
+<link rel="icon" href="/fabrykazieleni-koncepcja/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/fabrykazieleni-koncepcja/apple-touch-icon.png">
 <link rel="preload" href="/fabrykazieleni-koncepcja/fonts/saira-rdzen.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fabrykazieleni-koncepcja/fonts/figtree-rdzen.woff2" as="font" type="font/woff2" crossorigin>
 
@@ -347,6 +349,27 @@ dialog::backdrop{background:rgba(6,24,16,.93)}
 .stopka .fd{font-size:.9375rem;margin-top:.5rem;line-height:1.6}
 .blok.mala .foto{max-width:438px;aspect-ratio:438/242;border-radius:0 2.75rem 0 2.75rem}
 @media(min-width:768px) and (max-width:1023px){.hero p{max-width:13em}}
+
+/* baner zgód: trzy równe przyciski, ustawienia rozwijane */
+.cookies .ck-t{flex:1}
+.cookies p a{color:var(--ziel);font-weight:600}
+.cookies .btns{display:grid;grid-template-columns:repeat(3,1fr)}
+.cookies .btn{padding:.4rem .5rem}
+@media(min-width:768px){.cookies .btn{padding:.4rem 1.1rem}}
+.wybor{display:flex;flex-wrap:wrap;gap:.3rem 1.5rem;margin-top:.5rem}
+.wybor[hidden]{display:none}
+.wybor label{display:flex;align-items:center;gap:.5rem;font-size:.9375rem;min-height:2rem}
+.wybor input{width:1.25rem;height:1.25rem;accent-color:var(--ziel);margin:0}
+@media(max-width:767px){.cookies .wrap{padding:.65rem 0;gap:.55rem}.cookies .btns{gap:.4rem}.cookies .btn{font-size:.9375rem;letter-spacing:-.01em}}
+@media(max-width:1023px){body:has(.menu.jest) .cookies{display:none}}
+body:has(.cookies:not([hidden])) .stopka{padding-bottom:8.5rem}
+input[aria-invalid=true]{border:2px solid #B42318}
+input,textarea,select{scroll-margin-top:8rem}
+@media(max-width:767px){
+ body:has(.cookies:not([hidden])) .hero:not(.pod-h) .wrap{padding-bottom:5.75rem}
+ body:has(.cookies:not([hidden])) .hero:not(.pod-h) .h-pas{height:calc(100% - 17.5rem)}
+}
+@media(max-width:359px){.cookies .btns{grid-template-columns:repeat(3,minmax(0,1fr))}.cookies .btn{white-space:normal;padding:.3rem .25rem;line-height:1.1}}
 </style>
 
 </head>
@@ -373,7 +396,7 @@ dialog::backdrop{background:rgba(6,24,16,.93)}
  <div class="k"><a href="tel:+48501803568">501 803 568</a><br><a href="mailto:darek.fabrykazieleni@gmail.com">darek.fabrykazieleni@gmail.com</a><br><button class="jaklink" type="button" id="ust">Ustawienia cookies</button></div></div>
  <div class="st-d"><span>© 2026 Fabryka Zieleni</span><a class="wylinka-badge" href="https://wylinka.pl/?utm_source=karczowanieterenu.pl&amp;utm_medium=stopka&amp;utm_campaign=wykonanie" rel="noopener" title="Strona wykonana przez Wylinka"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" fill="currentColor"><path d="M9.8 22.8l-1.2-7.9 2.2-3.7 15.5 4.6-.5 1.5-7.2 5.5 4.7 15.6 5-15.6 7 0 4.1 12.7-4.2-.9-2.6 1.8-.8-2.2-5.3 15.6-4.3 0 .4 .2-2.1 2.8-1.3-1.1 1.1-1.4-3.1 .2-.1-1.7 2.2-.1-5.7-16.5-4.8 .6-.8 3.1 0 .5-.3 .5 .8 2.2-1.6 .5-.4-1.3-.8 1.6-1.5-.8 .8-1.6-1.4 .6-.6-1.6 2.3-.8 .2-.4 1.3-4.8 5.9-.8-2.4-6.9zM15.2 13.7l-.1-.4-.4 .8-.1 .8 .1 1 .1 .4 .3 .7 .3-.9 .1-.7 0-.8z"/><path class="wy-pod" d="M37.1 49.8l-4.5-13.3 2.6-1.8 4.2 .9 .9 2.8 3-9.7 0-.5 .1-.8 3.2-8.4 .5-1 .6-1 .9-1.1 1.3-1 1.1-.7 1.4-.5 1.4-.3 .7 0 .9 0 1.2 .3 1.4 .6 .8 .5 .7 .7 .6 .7 .5 .9 .3 .9 .1 .9 0 .8-.2 .9-.5 .9-.5 .6-.7 .5-.7 .3-.1-.1 0-.1 .5-.5 .3-.7 .2-.5 0-.6-.1-.6-.3-.7-.4-.5-.4-.4-.5-.3-.6-.3-.7 0-.7 .1-.6 .1-.5 .4-.5 .5-.3 .5-.2 .7-.1 1.5-1.4 5.1-.8 3.3-.3 .7-.5 .7-6 17.5 1.9 .1-.1 1.7-3.1-.2 1.1 1.4-1.3 1.1-2.1-2.8 .4-.2z"/><path class="wy-old" d="M40.8 50l.4-.2-4.1 0-4.2-12.5 2.5-1.7 4.3 .9 .6 1.9 .6-1.6 0-.3 2.4-7.8 0-.5 .1-.8 3.2-8.4 .4-.8 .6-.9 .9-1.2 .9-.9 1.3-.8 1.4-.6 1.2-.3 1.4-.1 1.3 .1 .6 .2 .8 .3 1.1 .6 .9 .7 .7 .9 .5 .9 .3 .9 .1 1.1-.1 .9-.3 .9-.4 .7-.6 .7-.6 .4-.6 .2-.1-.1 0-.1 .5-.5 .3-.7 .2-.5 0-.5-.1-.6-.2-.6-.3-.5-.4-.5-.5-.3-.6-.3-.7-.1-.6 0-.6 .1-.6 .3-.6 .5-.3 .4-.2 .5-.1 .5-.1 1.5-1.4 5.1-.8 3.3-.3 .7-.5 .7-6 17.5 1.9 .1-.1 1.7-3.1-.2 1.1 1.4-1.3 1.1zM49.6 17.1l.6 1.7-1.5 1.9 .4 .4 1.8-2.1-.7-2.1zM48.1 28.3l.5 1.8-1.7 1.8 .4 .4 1.9-2-.6-2.2zM37.9 41.7l1.7-1.5-.4-.4-1.7 1.4zM42.6 38.7l-1.5 2.8 1.1 2-1.3 2.6 .5 .2 1.5-2.8-1.1-2 1.4-2.5z"/></svg><span>wykonanie: <b>Wylinka</b></span></a></div>
 </div></footer>
-<div class="cookies" id="cookies" role="region" aria-label="Zgoda na cookies" hidden><div class="wrap"><p>Mapa Google używa plików cookies. Wczytamy ją tylko za Twoją zgodą.</p><div class="btns"><button class="btn" type="button" data-z="tak">Akceptuję</button><button class="btn" type="button" data-z="nie">Tylko niezbędne</button></div></div></div>
+<div class="cookies" id="cookies" role="region" aria-label="Zgoda na cookies" hidden><div class="wrap"><div class="ck-t"><p>Mapa i statystyki Google używają cookies tylko za Twoją zgodą. <a href="/fabrykazieleni-koncepcja/polityka-prywatnosci/">Polityka</a></p><div class="wybor" id="wybor" hidden><label><input type="checkbox" checked disabled> Niezbędne</label><label><input type="checkbox" id="z-mapa"> Mapa Google</label><label><input type="checkbox" id="z-stat"> Statystyki odwiedzin</label></div></div><div class="btns"><button class="btn" type="button" data-z="tak">Akceptuję</button><button class="btn" type="button" data-z="nie">Tylko niezbędne</button><button class="btn" type="button" data-z="wybor" aria-controls="wybor" aria-expanded="false">Ustawienia</button></div></div></div>
 <script>try{if(!localStorage.getItem('fz-zgoda'))document.getElementById('cookies').hidden=false}catch(e){document.getElementById('cookies').hidden=false}</script>
 <dialog class="lupa" aria-label="Powiększone zdjęcie"><figure><img alt=""><figcaption></figcaption></figure>
 <button class="p" type="button" aria-label="Poprzednie"><svg viewBox="0 0 20 20"><path d="M2 12C6 9 11 9 17 10M11 4l6 6-6 6"/></svg></button><button class="n" type="button" aria-label="Następne"><svg viewBox="0 0 20 20"><path d="M2 12C6 9 11 9 17 10M11 4l6 6-6 6"/></svg></button><button class="x" type="button" aria-label="Zamknij"><svg viewBox="0 0 20 20"><path d="M3 3l14 14M17 3L3 17"/></svg></button></dialog>
